@@ -1,0 +1,410 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Georgia';
+  src: url('/fonts/georgia.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --color-primary: #E8571A;
+  --color-primary-light: #f0692e;
+  --color-primary-dark: #c44714;
+  --color-secondary: #2D5016;
+  --color-accent: #F5E6D3;
+  --color-bg: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #6B6B6B;
+  --color-border: #E8E4DF;
+  --radius: 12px;
+  --shadow-warm: 0 4px 24px rgba(232, 87, 26, 0.12);
+  --shadow-soft: 0 2px 16px rgba(26, 26, 26, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Georgia', serif;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ========= UTILITY CLASSES ========= */
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.container-wide {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ========= CARD ========= */
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ========= HOVER EFFECTS FOR LINKS ========= */
+
+.link-card {
+  transition: all 0.2s;
+}
+
+.link-card:hover {
+  border-color: var(--color-primary) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-warm);
+}
+
+.link-card-flat {
+  transition: all 0.2s;
+}
+
+.link-card-flat:hover {
+  border-color: var(--color-primary) !important;
+  background-color: #fff8f4 !important;
+}
+
+.link-text {
+  transition: color 0.15s;
+}
+
+.link-text:hover {
+  color: var(--color-primary) !important;
+}
+
+.link-border {
+  border: 2px solid var(--color-border);
+  transition: all 0.2s;
+}
+
+.link-border:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.cat-card {
+  transition: all 0.2s;
+}
+
+.cat-card:hover {
+  background-color: var(--color-accent) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* ========= BUTTONS ========= */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--color-primary);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(232, 87, 26, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-light);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(232, 87, 26, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--color-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--color-primary);
+  color: white !important;
+}
+
+/* ========= FORM ELEMENTS ========= */
+
+.input-field {
+  width: 100%;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  -moz-appearance: textfield;
+}
+
+.input-field::-webkit-inner-spin-button,
+.input-field::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.input-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(232, 87, 26, 0.1);
+}
+
+.select-field {
+  width: 100%;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6B6B' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  transition: border-color 0.2s ease;
+}
+
+.select-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(232, 87, 26, 0.1);
+}
+
+/* ========= BADGE ========= */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.badge:hover {
+  background: #f0ddd1 !important;
+}
+
+/* ========= TABLE ========= */
+
+.conversion-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.conversion-table th {
+  background: var(--color-accent);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.875rem 1.25rem;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.conversion-table th:first-child {
+  border-radius: 10px 0 0 0;
+}
+
+.conversion-table th:last-child {
+  border-radius: 0 10px 0 0;
+}
+
+.conversion-table td {
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.conversion-table tr:last-child td {
+  border-bottom: none;
+}
+
+.conversion-table tr:hover td {
+  background: #fef8f4;
+}
+
+.conversion-table a {
+  color: var(--color-primary);
+  font-weight: 600;
+  transition: color 0.15s;
+}
+
+.conversion-table a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+/* ========= BREADCRUMB ========= */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a {
+  color: var(--color-text-secondary);
+  transition: color 0.15s;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-primary);
+}
+
+.breadcrumb-sep {
+  color: #c4bcb5;
+}
+
+/* ========= FAQ ========= */
+
+.faq-item {
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.25rem 0;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-question {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-text);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  line-height: 1.4;
+  user-select: none;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+}
+
+.faq-answer {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* ========= HERO ========= */
+
+.hero-gradient {
+  background: linear-gradient(135deg, #fff8f4 0%, #fef0e6 50%, #fdfaf5 100%);
+}
+
+/* ========= ANIMATIONS ========= */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-orange {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 87, 26, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(232, 87, 26, 0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.result-flash {
+  animation: pulse-orange 0.4s ease;
+}
+
+/* ========= RESPONSIVE ========= */
+
+@media (max-width: 640px) {
+  .input-field {
+    font-size: 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.75rem !important;
+  }
+}
