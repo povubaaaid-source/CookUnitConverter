@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { conversionTypes } from "@/data/conversions";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -15,8 +16,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.75rem" }}>
-              <span style={{ fontSize: "1.5rem" }}>🍳</span>
-              <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: "1.1rem", color: "white" }}>CookingConverter</span>
+              <Image src="/FooterLogo.png" alt="CookingConverter" width={150} height={28} />
             </div>
             <p style={{ fontSize: "0.875rem", lineHeight: 1.7 }}>
               The most accurate cooking unit converter. Ingredient-specific measurements for perfect recipes every time.
@@ -41,7 +41,7 @@ export default function Footer() {
           <div>
             <h3 style={{ color: "white", fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.875rem" }}>Ingredients</h3>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-              {["flours","sugars","fats","liquids","spices","others"].map((cat) => (
+              {["flours", "sugars", "fats", "liquids", "spices", "others"].map((cat) => (
                 <li key={cat}>
                   <Link href={`/category/${cat}`} className="link-text" style={{ fontSize: "0.875rem", color: "#a0a0a0", textTransform: "capitalize" }}>
                     {cat}

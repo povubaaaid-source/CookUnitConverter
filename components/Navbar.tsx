@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ingredients } from "@/data/ingredients";
+import Image from "next/image";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -43,7 +44,6 @@ export default function Navbar() {
   return (
     <header
       style={{
-        position: "sticky",
         top: 0,
         zIndex: 100,
         background: scrolled ? "rgba(250,250,248,0.95)" : "#FAFAF8",
@@ -53,20 +53,17 @@ export default function Navbar() {
         boxShadow: scrolled ? "var(--shadow-soft)" : "none",
       }}
     >
-      <div className="container-wide" style={{ display: "flex", alignItems: "center", gap: "1rem", padding: "0.875rem 1.5rem" }}>
+      <div className="container-wide nav-grid-mobile" style={{ display: "flex", alignItems: "center", gap: "1rem", padding: "0.875rem 1.5rem", }}>
         {/* Logo */}
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexShrink: 0, textDecoration: "none" }}>
-          <span style={{ fontSize: "1.5rem" }}>🍳</span>
-          <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: "1.15rem", color: "var(--color-primary)" }}>
-            CookingConverter
-          </span>
+          <Image src="/logo.png" alt="CookingConverter" width={200} height={18} priority />
         </Link>
 
         {/* Search bar */}
         <div style={{ flex: 1, maxWidth: 420, margin: "0 auto", position: "relative" }}>
           <div style={{ position: "relative" }}>
             <svg style={{ position: "absolute", left: "0.9rem", top: "50%", transform: "translateY(-50%)", color: "var(--color-text-secondary)" }} width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
             </svg>
             <input
               id="navbar-search"
