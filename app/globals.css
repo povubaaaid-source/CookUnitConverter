@@ -408,9 +408,13 @@ a {
     font-size: 1.75rem !important;
   }
 }
+
 /* Responsive Utilities */
 @media (max-width: 767px) {
-  .hide-mobile { display: none !important; }
+  .hide-mobile {
+    display: none !important;
+  }
+
   .nav-grid-mobile {
     flex-direction: column !important;
     gap: 0.75rem !important;
@@ -418,12 +422,15 @@ a {
     align-items: center !important;
     text-align: center;
   }
-  .nav-grid-mobile > div {
+
+  .nav-grid-mobile>div {
     width: 100% !important;
     max-width: none !important;
   }
 }
 
 @media (min-width: 768px) {
-  .hide-desktop { display: none !important; }
+  .hide-desktop {
+    display: none !important;
+  }
 }
